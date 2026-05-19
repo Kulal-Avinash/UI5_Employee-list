@@ -5,7 +5,10 @@ sap.ui.define([
 
 	return BaseController.extend("sap.ui.demo.nav.controller.Home", {
 
-		onInit: function () {
+		onDisplayNotFound() {
+			this._getRouter().getTargets().display("notFound", {
+				fromTarget: "home"
+			});
 		}
 
 	});

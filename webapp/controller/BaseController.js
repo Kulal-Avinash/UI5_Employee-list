@@ -19,6 +19,7 @@ sap.ui.define([
 				window.history.go(-1);
 			} else {
 				this._getRouter().navTo("appHome", {}, true);
+				//this._getRouter().getTargets().display("home", {}, true);
 			}
 		}
 
