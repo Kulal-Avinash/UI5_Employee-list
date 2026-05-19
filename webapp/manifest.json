@@ -93,7 +93,7 @@
 					"target": "employee"
 				},
 				{
-					"pattern": "employees/{employeeId}/resume",
+					"pattern": "employees/{employeeId}/resume:?query:",
 					"name": "resume",
 					"target": "employeeResume"
 				}

@@ -5,12 +5,12 @@
 	displayBlock="true">
     <Page id="resume" title="{i18n>ResumeOf} {FirstName} {LastName}" class="sapUiResponsiveContentPadding" showNavButton="true" navButtonPress="onNavBack">
         <content>
-            <IconTabBar id="iconTabBar" binding="{Resume}" headerBackgroundDesign="Transparent" >
+            <IconTabBar id="iconTabBar" binding="{Resume}" headerBackgroundDesign="Transparent"  select=".onTabSelect" selectedKey="{view>/selectedTabKey}">
                 <items>
                     <IconTabFilter id="infoTab" text="{i18n>tabInfo}" key="Info">
                         <Text  text="{Information}"/>
                     </IconTabFilter>
-                    <IconTabFilter id="projectTab" text="{i18n>tabProjects}" key="Project">
+                    <IconTabFilter id="projectTab" text="{i18n>tabProjects}" key="Projects">
                         <mvc:XMLView viewName="sap.ui.demo.nav.view.employee.ResumeProjects"></mvc:XMLView>
                     </IconTabFilter>
                     <IconTabFilter id="hobbiesTab" text="{i18n>tabHobbies}" key="Hobbies">
