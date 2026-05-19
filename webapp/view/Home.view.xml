@@ -1,0 +1,20 @@
+<mvc:View
+	controllerName="sap.ui.demo.nav.controller.Home"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+    <Page id="homePage" title="{i18n>appTitle}" class="sapUiResponsiveContentPadding">
+        <content>
+            <Button text="{i18n>displayNotFoundButtonTxt}" class="sapUiSmallMarginEnd"/>
+            <Button text="{i18n>showEmployeeListButtonTxt}" class="sapUiSmallMarginEnd"/>
+            <Button text="{i18n>showEmployeeOverviewButtonTxt}"/>
+        </content>
+        <footer>
+            <Toolbar>
+                <content>
+                    <Text text="{i18n>footerText}"/>
+                </content>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
