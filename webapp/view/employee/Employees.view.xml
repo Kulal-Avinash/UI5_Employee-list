@@ -1,14 +1,13 @@
 <mvc:View
-	controllerName="sap.ui.demo.nav.controller.Employees"
+	controllerName="sap.ui.demo.nav.controller.employee.Employees"
 	xmlns="sap.m"
 	xmlns:mvc="sap.ui.core.mvc"
 	displayBlock="true">
-    <Page id="homePage" title="{i18n>employeesTitle}" class="sapUiResponsiveContentPadding" showNavButton="true" navButtonPress="onNavBack">
+    <Page id="employees" title="{i18n>employeesTitle}" class="sapUiResponsiveContentPadding" showNavButton="true" navButtonPress="onNavBack">
         <content>
             <List id="employeeList" headerText="{i18n>employeeListTitle}" items ="{ path : '/Employees' }">
                 <items noDataText="ok">
                     <StandardListItem title="{FirstName} {LastName}" iconInset="false" iconDensityAware="false" type="Navigation" press=".onPress" > 
-
                     </StandardListItem>
                 </items>
             </List>

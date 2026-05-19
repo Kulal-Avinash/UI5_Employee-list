@@ -86,6 +86,11 @@
 					"pattern": "employees",
 					"name": "employees",
 					"target": "employees"
+				},
+				{
+					"pattern": "employees/{employeeId}",
+					"name": "employee",
+					"target": "employee"
 				}
 			],
 			"targets": {
@@ -96,7 +101,14 @@
 				},
 				"employees": {
 					"id": "employees",
-					"name": "Employees"
+					"path": "sap.ui.demo.nav.view.employee",
+					"name": "Employees",
+					"level": 2
+				},
+				"employee": {
+					"id": "employee",
+					"name": "employee.Employee",
+					"level": 3
 				},
 				"notFound": {
 					"type": "View",

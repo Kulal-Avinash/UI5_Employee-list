@@ -7,10 +7,15 @@ sap.ui.define([
 		onInit: function () {
 		},
 
-		onPress(){
-			
-		}
+		onPress(oEvent) {
+			var oItem, oCtx;
 
+			oItem = oEvent.getSource();
+			oCtx = oItem.getBindingContext();
+			this._getRouter().navTo("employee", {
+				employeeId: oCtx.getProperty("EmployeeID")
+			})
+		}
 	});
 
 });
