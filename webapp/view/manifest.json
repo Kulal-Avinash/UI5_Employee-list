@@ -91,6 +91,11 @@
 					"patten" : "employees/{employeeId}",
 					"name" : "employee",
 					"target" : "employee"
+				},
+				{
+					"patten" : "employees/{employeeId}/resume",
+					"name" : "resume",
+					"target" : "employeeResume"
 				}
 			],
 			"targets": {
@@ -109,6 +114,11 @@
 					"id" : "employee",
 					"name" : "employee.Employee",
 					"level" : 3
+				},
+				"employeeResume" : {
+					"id" : "employeeResume",
+					"name" : "employee.Resume",
+					"level" : 4
 				},
 				"notFound": {
 					"type": "View",

@@ -32,6 +32,13 @@ sap.ui.define([
 			if (!this.getView().getBindingContext()) {
 				this._getRouter().getTargets().display("notFound");
 			}
+		},
+
+		onShowResume(){
+			var oCtx = this.getView().getElementBinding().getBoundContext();
+			this._getRouter().navTo("resume", {
+				employeeId: oCtx.getProperty("EmployeeID")
+			})
 		}
 
 	});

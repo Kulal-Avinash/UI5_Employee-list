@@ -1,0 +1,42 @@
+sap.ui.define([
+	"sap/ui/demo/nav/controller/BaseController",
+], function (BaseController) {
+	"use strict";
+
+	return BaseController.extend("sap.ui.demo.nav.controller.Resume", {
+		onInit: function () {
+			var oRouter = this._getRouter();
+			oRouter.getRoute("resume").attachMatched(this._onRouteMatched, this);
+		},
+
+		_onRouteMatched(oEvent) {
+			var oArgs, oView;
+			oArgs = oEvent.getParameter("arguments");
+			oView = this.getView();
+
+			oView.bindElement({
+				path: `/Employees(${oArgs.employeeId})`,
+				events: {
+					change: this._onBindingChange.bind(this),
+					dataRequested: function (oEvent) {
+						oView.setBusy(true);
+					},
+					dataReceived: function (oEvent) {
+						oView.setBusy(false);
+					}
+				}
+			});
+
+		},
+		_onBindingChange: function (oEvent) {
+			if (!this.getView().getBindingContext()) {
+				this._getRouter().getTargets().display("notFound");
+			}
+		},
+
+
+
+	});
+
+});
+
