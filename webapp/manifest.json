@@ -81,13 +81,22 @@
 					"pattern": "",
 					"name": "appHome",
 					"target": "home"
+				},
+				{
+					"pattern": "employees",
+					"name": "employees",
+					"target": "employees"
 				}
 			],
 			"targets": {
 				"home": {
-					"id" : "home",
+					"id": "home",
 					"name": "Home",
 					"level": 1
+				},
+				"employees": {
+					"id": "employees",
+					"name": "Employees"
 				},
 				"notFound": {
 					"type": "View",

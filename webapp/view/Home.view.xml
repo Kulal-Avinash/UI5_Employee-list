@@ -6,7 +6,7 @@
     <Page id="homePage" title="{i18n>appTitle}" class="sapUiResponsiveContentPadding">
         <content>
             <Button text="{i18n>displayNotFoundButtonTxt}" class="sapUiSmallMarginEnd" press="onDisplayNotFound"/>
-            <Button text="{i18n>showEmployeeListButtonTxt}" class="sapUiSmallMarginEnd"/>
+            <Button text="{i18n>showEmployeeListButtonTxt}" class="sapUiSmallMarginEnd" press="onShowEmployeeList"/>
             <Button text="{i18n>showEmployeeOverviewButtonTxt}"/>
         </content>
         <footer>

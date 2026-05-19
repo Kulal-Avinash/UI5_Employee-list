@@ -9,6 +9,10 @@ sap.ui.define([
 			this._getRouter().getTargets().display("notFound", {
 				fromTarget: "home"
 			});
+		},
+
+		onShowEmployeeList(oEvent){
+			this._getRouter().navTo("employees", {})
 		}
 
 	});
