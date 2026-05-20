@@ -24,7 +24,11 @@ sap.ui.define([
             this._oRouterArgs["?query"] = this._oRouterArgs["?query"] || {};
 
             this._applySearchFilter(this._oRouterArgs["?query"].search);
-            this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending)
+            this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending);
+
+            if (this._oRouterArgs["?query"].dialogOpen === "true") {
+                this._oVSD.open();
+            }
         },
         onPress(oEvent) {
             var oCtx = oEvent.getParameter("listItem").getBindingContext();
@@ -33,7 +37,9 @@ sap.ui.define([
             });
         },
         onSortButtonPressed() {
-            this._oVSD.open();
+            var oRouter = this._getRouter();
+            this._oRouterArgs["?query"].dialogOpen = "true";
+            oRouter.navTo("employeeOverview", this._oRouterArgs);
         },
 
         onSearch(oEvent) {
@@ -73,7 +79,11 @@ sap.ui.define([
                     var oSortItem = event.getParameter("sortItem");
                     this._oRouterArgs["?query"].sortField = oSortItem.getKey();
                     this._oRouterArgs["?query"].sortDescending = event.getParameter("sortDescending");
-
+                    delete this._oRouterArgs["?query"].dialogOpen;
+                    oRouter.navTo("employeeOverview", this._oRouterArgs, true);
+                }.bind(this),
+                cancel: function (event) {
+                    delete this._oRouterArgs["?query"].dialogOpen;
                     oRouter.navTo("employeeOverview", this._oRouterArgs, true);
                 }.bind(this)
             });
