@@ -39,7 +39,7 @@ sap.ui.define([
         onSortButtonPressed() {
             var oRouter = this._getRouter();
             this._oRouterArgs["?query"].dialogOpen = "true";
-            oRouter.navTo("employeeOverview", this._oRouterArgs);
+            oRouter.navTo("employeeOverview", this._oRouterArgs, true);
         },
 
         onSearch(oEvent) {
