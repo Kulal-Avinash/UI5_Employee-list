@@ -7,7 +7,7 @@
         <content>
             <Button text="{i18n>displayNotFoundButtonTxt}" class="sapUiSmallMarginEnd" press="onDisplayNotFound"/>
             <Button text="{i18n>showEmployeeListButtonTxt}" class="sapUiSmallMarginEnd" press="onShowEmployeeList"/>
-            <Button text="{i18n>showEmployeeOverviewButtonTxt}"/>
+            <Button text="{i18n>showEmployeeOverviewButtonTxt}" press=".onShowEmployeeOverview"/>
         </content>
         <footer>
             <Toolbar>

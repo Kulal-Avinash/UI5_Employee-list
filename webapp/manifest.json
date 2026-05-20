@@ -88,6 +88,14 @@
 					"target": "employees"
 				},
 				{
+					"pattern": "employees/overview",
+					"name": "employeeOverview",
+					"target": [
+						"employeeOverviewTop",
+						"employeeOverViewContent"
+					]
+				},
+				{
 					"pattern": "employees/{employeeId}",
 					"name": "employee",
 					"target": "employee"
@@ -121,25 +129,45 @@
 					"level": 4,
 					"transition": "flip"
 				},
+				"employeeOverview": {
+					"id": "employeeOverview",
+					"name": "employee.overview.EmployeeOverview",
+					"level": 2
+				},
+				"employeeOverviewTop": {
+					"id": "employeeOverviewTop",
+					"name": "employee.overview.EmployeeOverviewTop",
+					"parent": "employeeOverview",
+					"controlId": "employeeOverviewParent",
+					"controlAggregation": "content"
+				},
+				"employeeOverViewContent": {
+					"id": "employeeOverviewContent",
+					"path": "sap.ui.demo.nav.view.employee.overview",
+					"name": "EmployeeOverviewContent",
+					"parent": "employeeOverview",
+					"controlId": "employeeOverviewParent",
+					"controlAggregation": "content"
+				},
 				"notFound": {
 					"type": "View",
 					"id": "notFound",
 					"name": "NotFound"
 				},
-				"resumeTabHobbies" : {
-					"id" : "resumeHobbies",
-					"parent" : "employeeResume",
-					"name" : "employee.ResumeHobbies",
-					"controlId" : "hobbiesTab",
-					"controlAggregation" : "content"
+				"resumeTabHobbies": {
+					"id": "resumeHobbies",
+					"parent": "employeeResume",
+					"name": "employee.ResumeHobbies",
+					"controlId": "hobbiesTab",
+					"controlAggregation": "content"
 				},
-				"resumeTabNotes" : {
-					"id" : "resumeNotes",
-					"parent" : "employeeResume",
-					"name" : "ResumeNotes",
-					"path" : "sap.ui.demo.nav.view.employee",
-					"controlId" : "notesTab",
-					"controlAggregation" : "content"
+				"resumeTabNotes": {
+					"id": "resumeNotes",
+					"parent": "employeeResume",
+					"name": "ResumeNotes",
+					"path": "sap.ui.demo.nav.view.employee",
+					"controlId": "notesTab",
+					"controlAggregation": "content"
 				}
 			}
 		}

@@ -11,6 +11,7 @@ sap.ui.define([
 			return UIComponent.getRouterFor(this);
 		},
 		onNavBack() {
+			console.log("reach here");
 			var oHistory, sPreviousHash;
 			oHistory = History.getInstance();
 			sPreviousHash = oHistory.getPreviousHash();

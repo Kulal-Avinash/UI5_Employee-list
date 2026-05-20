@@ -11,8 +11,12 @@ sap.ui.define([
 			});
 		},
 
-		onShowEmployeeList(oEvent){
+		onShowEmployeeList(oEvent) {
 			this._getRouter().navTo("employees", {})
+		},
+
+		onShowEmployeeOverview(oEvent) {
+			this._getRouter().navTo("employeeOverview");
 		}
 
 	});

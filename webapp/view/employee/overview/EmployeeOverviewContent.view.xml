@@ -1,0 +1,64 @@
+<mvc:View
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+    controllerName="sap.ui.demo.nav.controller.employee.overview.EmployeeOverviewContent"
+    >
+    <Table id="employeesTable" items="{/Employees}" 
+        growing="true"
+        growingThreshold="5"
+        growingScrollToLoad="false"
+        growingTriggerText="Load More"
+        >
+        <headerToolbar>
+            <Toolbar>
+                <Title text="{i18n>employeesTitle}" level="H2"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </headerToolbar>
+        <columns>
+            <Column id="employeeIdCol">
+                <Text text="{i18n>EmployeeID}"/>
+            </Column>
+            <Column id="employeeFirstnameCol" demandPopin="true">
+                <Text text="{i18n>formFirstName}"/>
+            </Column>
+            <Column id="employeeLastnameCol" demandPopin="true">
+                <Text text="{i18n>formLastName}"/>
+            </Column>
+            <Column id="employeeAddressCol" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>formAddress}"/>
+            </Column>
+            <Column id="employeeCityCol" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>formCity}"/>
+            </Column>
+            <Column id="employeeRegionCol" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>Region}"/>
+            </Column>
+            <Column id="employeePostalCodeCol" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>formPostalCode}"/>
+            </Column>
+            <Column id="employeeCountryCol"  minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>formCountry}"/>
+            </Column>
+            <Column id="employeePhoneCol" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>formPhoneHome}"/>
+            </Column>
+        </columns>
+        <items
+        >
+            <ColumnListItem type="Navigation" press="onPress">
+                <cells>
+                    <Text text="{EmployeeID}"/>
+                    <Text text="{FirstName}"/>
+                    <Text text="{LastName}"/>
+                    <Text text="{Address}"/>
+                    <Text text="{City}"/>
+                    <Text text="{Region}"/>
+                    <Text text="{PostalCode}"/>
+                    <Text text="{Country}"/>
+                    <Text text="{HomePhone}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</mvc:View>
