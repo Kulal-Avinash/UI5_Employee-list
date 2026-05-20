@@ -4,7 +4,7 @@ sap.ui.define([
     "use strict";
     return BaseController.extend("sap.ui.demo.nav.controller.employee.overview.EmployeeOverviewContent", {
         onPress(oEvent) {
-            var oCtx = oEvent.getSource().getBindingContext();
+            var oCtx = oEvent.getParameter("listItem").getBindingContext();
             this._getRouter().navTo("resume", {
                 employeeId: oCtx.getProperty("EmployeeID")
             });

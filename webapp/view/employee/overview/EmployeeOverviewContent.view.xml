@@ -8,6 +8,7 @@
         growingThreshold="5"
         growingScrollToLoad="false"
         growingTriggerText="Load More"
+        itemPress= "onPress"
         >
         <headerToolbar>
             <Toolbar>
@@ -46,7 +47,7 @@
         </columns>
         <items
         >
-            <ColumnListItem type="Navigation" press="onPress">
+            <ColumnListItem type="Active">
                 <cells>
                     <Text text="{EmployeeID}"/>
                     <Text text="{FirstName}"/>
