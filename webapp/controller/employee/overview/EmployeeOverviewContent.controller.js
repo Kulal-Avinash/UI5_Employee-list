@@ -16,7 +16,15 @@ sap.ui.define([
             this._bSortDecending = false;
             this._aValidSortFields = ["EmployeeID", "FirstName", "LastName"];
             this._initViewSettingsDialog();
+            this._oRouterArgs = null;
+            this._getRouter().getRoute("employeeOverview").attachMatched(this._onRouterMatched, this);
+        },
+        _onRouterMatched(oEvent) {
+            this._oRouterArgs = oEvent.getParameter("arguments");
+            this._oRouterArgs["?query"] = this._oRouterArgs["?query"] || {};
 
+            this._applySearchFilter(this._oRouterArgs["?query"].search);
+            this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending)
         },
         onPress(oEvent) {
             var oCtx = oEvent.getParameter("listItem").getBindingContext();
@@ -29,7 +37,9 @@ sap.ui.define([
         },
 
         onSearch(oEvent) {
-            this._applySearchFilter(oEvent.getSource().getValue());
+            var oRouter = this._getRouter();
+            this._oRouterArgs["?query"].search = oEvent.getSource().getValue();
+            oRouter.navTo("employeeOverview", this._oRouterArgs, true);
         },
 
         _applySearchFilter(sSearchQuery) {
@@ -42,7 +52,7 @@ sap.ui.define([
             }
             this._sPreviousSearch = sSearchQuery;
 
-            //this.byId("searchField").setValue(sSearchQuery);
+            this.byId("searchField").setValue(sSearchQuery);
 
             aFilters = [];
             if (sSearchQuery && sSearchQuery.length > 0) {
@@ -57,10 +67,14 @@ sap.ui.define([
         },
 
         _initViewSettingsDialog() {
+            var oRouter = this._getRouter();
             this._oVSD = new ViewSettingsDialog("vsd", {
                 confirm: function (event) {
                     var oSortItem = event.getParameter("sortItem");
-                    this._applySorter(oSortItem.getKey(), event.getParameter("sortDescending"));
+                    this._oRouterArgs["?query"].sortField = oSortItem.getKey();
+                    this._oRouterArgs["?query"].sortDescending = event.getParameter("sortDescending");
+
+                    oRouter.navTo("employeeOverview", this._oRouterArgs, true);
                 }.bind(this)
             });
             this._oVSD.setTitle("Apply Filters");
@@ -94,7 +108,7 @@ sap.ui.define([
             let oSorter = new Sorter(sSortField, bSortDescending);
 
             // sync with View Settings Dialog
-            //this._syncViewSettingsDialogSorter(sSortField, bSortDescending);
+            this._syncViewSettingsDialogSorter(sSortField, bSortDescending);
 
             let oBinding = this._oTable.getBinding("items");
             oBinding.sort(oSorter);
