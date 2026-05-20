@@ -125,6 +125,21 @@
 					"type": "View",
 					"id": "notFound",
 					"name": "NotFound"
+				},
+				"resumeTabHobbies" : {
+					"id" : "resumeHobbies",
+					"parent" : "employeeResume",
+					"name" : "employee.ResumeHobbies",
+					"controlId" : "hobbiesTab",
+					"controlAggregation" : "content"
+				},
+				"resumeTabNotes" : {
+					"id" : "resumeNotes",
+					"parent" : "employeeResume",
+					"name" : "ResumeNotes",
+					"path" : "sap.ui.demo.nav.view.employee",
+					"controlId" : "notesTab",
+					"controlAggregation" : "content"
 				}
 			}
 		}

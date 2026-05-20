@@ -36,6 +36,9 @@ sap.ui.define([
 			console.log({ oQuery })
 			if (oQuery && _aValidTabKeys.indexOf(oQuery.tab) > -1) {
 				oView.getModel("view").setProperty("/selectedTabKey", oQuery.tab);
+				if (oQuery.tab === "Hobbies" || oQuery.tab === "Notes"){
+					this._getRouter().getTargets().display("resumeTab" + oQuery.tab);
+				}
 			} else {
 				// the default query param should be visible at all time
 				// here when no query parameter exist, below navigation will not call onInit again, instead it will just trigger _onRouteMatched event
