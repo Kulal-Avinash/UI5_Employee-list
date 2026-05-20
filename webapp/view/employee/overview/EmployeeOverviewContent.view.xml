@@ -14,6 +14,8 @@
             <Toolbar>
                 <Title text="{i18n>employeesTitle}" level="H2"/>
                 <ToolbarSpacer/>
+                <SearchField id="searchField" search=".onSearch" width="50%"/>
+                <Button icon="sap-icon://sort" press=".onSortButtonPressed"/>
             </Toolbar>
         </headerToolbar>
         <columns>
