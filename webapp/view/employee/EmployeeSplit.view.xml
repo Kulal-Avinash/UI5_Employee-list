@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="sap.ui.demo.nav.controller.employee.EmployeeSplit"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+>
+    <SplitApp id="splitAppDemo" initialMaster="masterPage" >
+        <masterPages>
+            <Page
+                id="masterPage"
+                title="{i18n>employeesTitle}"
+                showNavButton="true"
+                navButtonPress="onNavBack"
+                >
+                <content>
+                    <List id="employeeList" items="{/Employees}"  
+                        growing="true"
+                        mode="SingleSelectMaster"
+                        selectionChange=".onPress"
+                        >
+                        <items>
+                            <StandardListItem
+                                title="{FirstName} {LastName}"
+                                type="Active"/>
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </masterPages>
+        <detailPages>
+            <Page id="emptyDetailPage">
+                <content>
+                    <Text text="Select an employee from the list to see the details." />
+                </content>
+            </Page>
+            <Page id="employeeDetailPage" title="{FirstName} {LastName}">
+                <content>
+                    <Panel>
+                        <content>
+                            <f:SimpleForm
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="3"
+                                labelSpanM="3"
+                                emptySpanL="4"
+                                emptySpanM="4"
+                                columnsL="1"
+                                columnsM="1">
+                                <f:content>
+                                    <Label text="{i18n>formFirstName}" />
+                                    <Text text="{FirstName}" />
+                                    <Label text="{i18n>formLastName}" />
+                                    <Text text="{LastName}" />
+                                    <Label text="{i18n>formAddress}" />
+                                    <Text text="{Address}" />
+                                    <Label text="{i18n>formCity}" />
+                                    <Text text="{City}, {Region}" />
+                                    <Label text="{i18n>formPostalCode}" />
+                                    <Text text="{PostalCode}" />
+                                    <Label text="{i18n>formPhoneHome}" />
+                                    <Text text="{HomePhone}" />
+                                    <Label text="{i18n>formCountry}" />
+                                    <Text text="{Country}" />
+                                </f:content>
+                            </f:SimpleForm>
+                        </content>
+                    </Panel>
+                </content>
+            </Page>
+        </detailPages>
+    </SplitApp>
+</mvc:View>

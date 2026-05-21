@@ -17,6 +17,10 @@ sap.ui.define([
 
 		onShowEmployeeOverview(oEvent) {
 			this._getRouter().navTo("employeeOverview");
+		},
+		
+		onShowEmployeeSplitView(oEvent){
+			this._getRouter().navTo("employeeSplitView")
 		}
 
 	});

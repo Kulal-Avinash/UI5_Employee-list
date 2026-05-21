@@ -96,6 +96,11 @@
 					]
 				},
 				{
+					"pattern" : "employees/employeeSplitView",
+					"name": "employeeSplitView",
+					"target" : "employeeSplitView"
+				},
+				{
 					"pattern": "employees/{employeeId}",
 					"name": "employee",
 					"target": "employee"
@@ -148,6 +153,10 @@
 					"parent": "employeeOverview",
 					"controlId": "employeeOverviewParent",
 					"controlAggregation": "content"
+				},
+				"employeeSplitView" : {
+					"id" : "employeeSplitView",
+					"name" : "employee.EmployeeSplit"
 				},
 				"notFound": {
 					"type": "View",
