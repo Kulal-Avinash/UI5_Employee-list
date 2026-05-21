@@ -33,9 +33,16 @@
                     <Text text="Select an employee from the list to see the details." />
                 </content>
             </Page>
-            <Page id="employeeDetailPage" title="{FirstName} {LastName}">
+            <Page id="employeeDetailPage" >
                 <content>
                     <Panel>
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="{FirstName} {LastName}" level="H2"/>
+                                <ToolbarSpacer/>
+                                <Link text="{i18n>FlipToResume}" tooltip="{i18n>FlipToResume.tooltip}" press=".onShowResume"/>
+                            </Toolbar>
+                        </headerToolbar>
                         <content>
                             <f:SimpleForm
                                 editable="false"

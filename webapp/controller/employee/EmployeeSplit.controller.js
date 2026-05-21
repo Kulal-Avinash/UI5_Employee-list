@@ -27,6 +27,13 @@ sap.ui.define([
                 }
             });
             oSplitApp.toDetail(oDetailPage.getId());
+        },
+        onShowResume(oEvent){
+            const oItem = oEvent.getSource();
+            const oCtx = oItem.getBindingContext();
+            this._getRouter().navTo("resume", {
+                employeeId : oCtx.getProperty("EmployeeID")
+            })
         }
 
     });
