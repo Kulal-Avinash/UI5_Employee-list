@@ -15,6 +15,13 @@ sap.ui.define([
             this._sSortField = null;
             this._bSortDecending = false;
             this._aValidSortFields = ["EmployeeID", "FirstName", "LastName"];
+            this._aValidGroupFields = ["Country", "City"];
+
+            this._groupField = null;
+            this._groupDescending = null;
+            this._prevGroupField = null;
+            this._prevGroupDescending = null;
+
             this._initViewSettingsDialog();
             this._oRouterArgs = null;
             this._getRouter().getRoute("employeeOverview").attachMatched(this._onRouterMatched, this);
@@ -24,7 +31,7 @@ sap.ui.define([
             this._oRouterArgs["?query"] = this._oRouterArgs["?query"] || {};
 
             this._applySearchFilter(this._oRouterArgs["?query"].search);
-            this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending);
+            this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending, this._groupField, this._groupDescending);
 
             if (this._oRouterArgs["?query"].dialogOpen === "true") {
                 this._oVSD.open();
@@ -77,9 +84,21 @@ sap.ui.define([
             this._oVSD = new ViewSettingsDialog("vsd", {
                 confirm: function (event) {
                     var oSortItem = event.getParameter("sortItem");
+                    var oGroupItem = event.getParameter("groupItem");
+
                     this._oRouterArgs["?query"].sortField = oSortItem.getKey();
                     this._oRouterArgs["?query"].sortDescending = event.getParameter("sortDescending");
+
                     delete this._oRouterArgs["?query"].dialogOpen;
+                    this._prevGroupDescending = this._groupDescending;
+                    this._prevGroupField = this._groupField;
+
+                    this._groupField = oGroupItem ? oGroupItem.getKey() : null;
+                    this._groupDescending = event.getParameter("groupDescending");
+
+                    // Apply grouping/sorting locally (no URL param for group)
+                    this._applySorter(this._oRouterArgs["?query"].sortField, this._oRouterArgs["?query"].sortDescending, this._groupField, this._groupDescending);
+
                     oRouter.navTo("employeeOverview", this._oRouterArgs, true);
                 }.bind(this),
                 cancel: function (event) {
@@ -87,6 +106,7 @@ sap.ui.define([
                     oRouter.navTo("employeeOverview", this._oRouterArgs, true);
                 }.bind(this)
             });
+
             this._oVSD.setTitle("Apply Filters");
 
             this._aValidSortFields.forEach((field, index) => {
@@ -95,9 +115,18 @@ sap.ui.define([
                     text: field,
                     selected: index == 0
                 }))
+            });
+
+            this._aValidGroupFields.forEach((field, index) => {
+                this._oVSD.addGroupItem(new ViewSettingsItem({
+                    key: field,
+                    text: field,
+                    selected: index == 0
+                }))
             })
+
         },
-        _applySorter(sSortField, sortDecending) {
+        _applySorter(sSortField, sortDecending, groupField, groupDescending) {
             let bSortDescending = false;
             if (!sSortField || this._aValidSortFields.indexOf(sSortField) == -1) {
                 return;
@@ -107,28 +136,55 @@ sap.ui.define([
                 bSortDescending = true;
             }
 
-            if (this._sSortField && this._sSortField === sSortField && this._bSortDecending === bSortDescending) {
+            // detect group descending flag
+            let bGroupDescending = false;
+            if ((typeof groupDescending === "string" && groupDescending === "true") || (typeof groupDescending === "boolean" && groupDescending)) {
+                bGroupDescending = true;
+            }
+
+            // avoid unnecessary reapply
+            if (this._sSortField && this._sSortField === sSortField && this._bSortDecending === bSortDescending && this._prevGroupField === groupField && this._prevGroupDescending === bGroupDescending) {
+                console.log("RETURN");
                 return;
             }
 
             this._bSortDecending = bSortDescending;
             this._sSortField = sSortField;
+            this._groupField = groupField || null;
+            this._groupDescending = bGroupDescending;
 
+            var aSorters = [];
 
-            let oSorter = new Sorter(sSortField, bSortDescending);
+            // If grouping is active, create a grouping sorter first
+            if (this._groupField && this._aValidGroupFields.indexOf(this._groupField) !== -1) {
+                aSorters.push(new Sorter(this._groupField, this._groupDescending, function (oContext) {
+                    var sValue = oContext.getProperty(this._groupField) || "";
+                    console.log({ sValue: sValue })
+                    return {
+                        key: sValue,
+                        text: sValue
+                    };
+                }.bind(this)));
+            }
 
-            // sync with View Settings Dialog
-            this._syncViewSettingsDialogSorter(sSortField, bSortDescending);
+            // push the primary sorter
+            aSorters.push(new Sorter(sSortField, bSortDescending));
 
-            let oBinding = this._oTable.getBinding("items");
-            oBinding.sort(oSorter);
+            // sync with View Settings Dialog (include group state)
+            this._syncViewSettingsDialogSorter(sSortField, bSortDescending, this._groupField, this._groupDescending);
+
+            var oBinding = this._oTable.getBinding("items");
+            oBinding.sort(aSorters);
         },
-        _syncViewSettingsDialogSorter(sSortField, bSortDescending) {
+        _syncViewSettingsDialogSorter(sSortField, bSortDescending, sGroupField, bGroupDescending) {
             // the possible keys are: "EmployeeID" | "FirstName" | "LastName"
             // Note: no input validation is implemented here
 
             this._oVSD.setSelectedSortItem(sSortField);
             this._oVSD.setSortDescending(bSortDescending);
+
+            this._oVSD.setSelectedGroupItem(sGroupField);
+            this._oVSD.setGroupDescending(bGroupDescending);
         }
     })
 });
